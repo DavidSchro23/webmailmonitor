@@ -5,7 +5,7 @@ import urllib.request
 from datetime import datetime, timezone
 from email.message import EmailMessage
 
-URL = "https://webmail.gruenewirtschaft.at"
+URL = "https://webmail.xxx.gruenewirtschaft.at"
 STATUS_FILE = "status.txt"
 RETRIES = 3
 RETRY_DELAY = 20  # Sekunden zwischen den Versuchen
