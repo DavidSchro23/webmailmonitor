@@ -2,9 +2,8 @@ name: Webmail Uptime Monitor
 
 on:
   schedule:
-    # Läuft alle 10 Minuten (bei Private Repo besser '*/30 * * * *')
     - cron: '*/10 * * * *'
-  workflow_dispatch: # Ermöglicht manuelles Testen per Klick
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -29,7 +28,7 @@ jobs:
           ALERT_TO: ${{ secrets.ALERT_TO }}
         run: python monitor.py
 
-            - name: Status speichern (verhindert E-Mail-Spam)
+      - name: Status speichern (verhindert E-Mail-Spam)
         run: |
           if [ -f status.txt ]; then
             git config user.name "Monitor Bot"
@@ -37,4 +36,3 @@ jobs:
             git add status.txt
             git diff --staged --quiet || (git commit -m "Update status" && git push)
           fi
-
